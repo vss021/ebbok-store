@@ -38,7 +38,7 @@ npm run dev            # http://localhost:5173
 
 ## Deploying
 
-The session is an httpOnly cookie, so the site and the API work best on one origin. On Vercel, add a rewrite from `/api/:path*` to your API **above** the one in `vercel.json` and keep `VITE_API_URL=/api/v1`. Otherwise set `VITE_API_URL` to the API's full address and `COOKIE_SAMESITE=none` on the server. Browsers that block third-party cookies will then not keep people signed in.
+The session is an httpOnly cookie, so the site and the API work best on one origin. On Vercel, `vercel.json` forwards `/api/*` to the API on Render; change the address there if the API moves, and keep `VITE_API_URL=/api/v1`. Otherwise set `VITE_API_URL` to the API's full address and `COOKIE_SAMESITE=none` on the server. Browsers that block third-party cookies will then not keep people signed in.
 
 ## Structure
 
