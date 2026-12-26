@@ -1,3 +1,102 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  /* Daylight: the pale wall and leather bindings of assets/daylight-shelf.webp. */
+  :root {
+    color-scheme: light;
+    --background: 230 237 236;
+    --surface: 249 251 250;
+    --raised: 255 255 255;
+    --foreground: 50 14 18;
+    --muted: 98 72 75;
+    --border: 193 206 204;
+    --control: 126 110 113;
+    --accent: 255 176 18;
+    --accent-strong: 240 156 0;
+    --accent-ink: 58 10 14;
+    --link: 140 28 33;
+    --wood: 166 100 66;
+    --wood-edge: 120 66 44;
+    --success: 20 95 54;
+    --warning: 128 70 8;
+    --info: 34 76 112;
+    --danger: 172 24 30;
+    --lamp-light: 0;
+  }
+
+  /* Lamplight: the evening shop of assets/shop-illustration.webp. */
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --background: 29 24 29;
+    --surface: 41 34 40;
+    --raised: 53 44 51;
+    --foreground: 246 238 227;
+    --muted: 192 177 172;
+    --border: 77 65 72;
+    --control: 146 128 133;
+    --accent: 255 179 26;
+    --accent-strong: 255 198 84;
+    --accent-ink: 58 10 14;
+    --link: 255 193 82;
+    --wood: 131 62 43;
+    --wood-edge: 88 38 30;
+    --success: 136 217 164;
+    --warning: 255 196 92;
+    --info: 154 200 236;
+    --danger: 255 156 145;
+    --lamp-light: 1;
+  }
+
+  /* Alegreya Sans has a small x-height, so everything starts slightly larger. */
+  html { font-size: 106.25%; }
+  body { @apply min-h-dvh bg-background font-sans text-foreground antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  a, button, input, select, textarea, summary, [tabindex='-1'] {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link;
+  }
+  #main:focus { outline: none; }
+}
+
+@layer components {
+  /* A shelf board. Neighbouring boards touch, so a row of books stands on one plank. */
+  .shelf-board {
+    @apply h-3 bg-wood;
+    box-shadow: inset 0 -4px 0 rgb(var(--wood-edge)), 0 8px 12px -8px rgb(0 0 0 / 0.45);
+  }
+
+  .spine { @apply transition-transform duration-200 ease-out; }
+  .spine:is(:hover, :focus-visible) { transform: translateY(-0.75rem); }
+
+  .lamp-light { opacity: var(--lamp-light); transition: opacity 250ms ease-out; }
+}
+
+/* Book cloths taken from the spines in the shop illustration. Kept outside @layer because
+   lib/cloth.js builds these names, and Tailwind drops layered classes it cannot find. */
+.cloth-0 { --cloth: #7a1f22; --foil: #f6d28b; }
+.cloth-1 { --cloth: #2f4356; --foil: #f3dfb4; }
+.cloth-2 { --cloth: #e6cb96; --foil: #5a1417; }
+.cloth-3 { --cloth: #a63a26; --foil: #fff0d2; }
+.cloth-4 { --cloth: #2f5957; --foil: #f3dfb4; }
+.cloth-5 { --cloth: #d08a3e; --foil: #35090c; }
+.cloth-6 { --cloth: #37303a; --foil: #ffc25a; }
+
+/* Toasts follow the theme. */
+:root {
+  --toastify-font-family: inherit;
+  --toastify-color-light: rgb(var(--raised));
+  --toastify-text-color-light: rgb(var(--foreground));
+  --toastify-color-success: rgb(var(--success));
+  --toastify-color-error: rgb(var(--danger));
+  --toastify-color-info: rgb(var(--info));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
